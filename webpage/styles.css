@@ -3,30 +3,84 @@ body {
   background-color: #f4f4f9;
   color: #333;
   text-align: center;
-  padding: 50px;
+  padding: 40px;
 }
 
-.title {
-  max-width: 400px;
-  margin: 150px auto;
-  padding: 100px;
+.title, .distance, .sound-box {
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 25px;
   background-color: #ffffff;
-  border-radius: 8px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
 .distance {
-  margin-top: 20px;
-  font-size: 1.2em;
+  font-size: 1.1em;
 }
 
 .distance span {
   font-weight: bold;
   color: #007BFF;
-}   
+}
+
+/* Walking Track & Person Animation */
+.track {
+  position: relative;
+  height: 55px;
+  background-color: #e9ecef;
+  border-bottom: 4px solid #555;
+  border-radius: 6px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+#walker {
+  position: absolute;
+  bottom: 4px;
+  left: 0%;
+  font-size: 30px;
+  transform: scaleX(-1); /* Faces the person to the right */
+  transition: left 0.1s linear;
+}
+
+/* Subtle bobbing motion while moving */
+.walking {
+  animation: bob 0.35s infinite alternate;
+}
+
+@keyframes bob {
+  from { bottom: 4px; }
+  to { bottom: 10px; }
+}
+
+#obstacle {
+  position: absolute;
+  bottom: 4px;
+  right: 10px;
+  font-size: 30px;
+}
 
 .container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  gap: 12px;
+  margin: 20px auto;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+#startButton { background-color: #28a745; }
+#stopButton { background-color: #dc3545; }
+#playSoundButton {
+  background-color: #007BFF;
+  margin-top: 15px;
 }

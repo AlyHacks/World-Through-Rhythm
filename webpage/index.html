@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Website</title>
+  <title>Walking Speed & Beat Simulator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -13,19 +13,35 @@
     <h1>Hello User!</h1>
     <p>Set your walking speed (meters/second):</p>
     <input type="range" id="speedSlider" min="1" max="10" value="5">
-    <p>Current speed: <span id="speedValue">5</span></p>
+    <p>Current speed: <span id="speedValue">5</span> m/s</p>
   </div>
 
   <div class="distance">
     <p>Distance to obstacle: <span id="distanceValue">0</span> m</p>
     <input type="range" id="distanceSlider" min="0" max="100" value="0">
+
+    <!-- Walking Animation Track -->
+    <div class="track">
+      <div id="walker">🚶</div>
+      <div id="obstacle">🚧</div>
+    </div>
+
     <p>Current distance: <span id="distanceDisplay">0</span> m</p>
   </div>
 
   <div class="container">
     <button id="startButton">Start</button>
     <button id="stopButton">Stop</button>
-    <span id="timeElasped">Status: Stopped</span>
+    <span id="timeElasped">0.0 s</span>
+  </div>
+
+  <!-- Beat Sound Controls -->
+  <div class="sound-box">
+    <h3>Walking Beat</h3>
+    <p>Beat tempo: <span id="bpmValue">120</span> BPM</p>
+    <input type="range" id="bpmSlider" min="40" max="220" value="120">
+    <br>
+    <button id="playSoundButton">Play Beat</button>
   </div>
 
   <script src="script.js"></script>
