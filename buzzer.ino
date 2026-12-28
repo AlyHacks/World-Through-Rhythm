@@ -63,6 +63,28 @@ void loop() {
 
     unsigned long interval;
 
+    if (buzzerOn) {
+      interval = ontime;
+    } else {
+      interval = currentMinimum;
+    }
+
+    if (!previousObstacleDetected) { //buzzer is currently OFF
+      digitalWrite(BUZZER_PIN, HIGH);
+      buzzerOn = true;
+      lastStateChange = currentMillis;
+    }
+    
+    else if (currentMillis - lastStateChange >= interval) { //buzzer is currently ON
+
+      buzzerOn = !buzzerOn;
+
+      digitalWrite(BUZZER_PIN, buzzerOn ? HIGH : LOW);
+
+      lastStateChange = currentMillis;
+
+    }
+
   
   }
 
