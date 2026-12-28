@@ -8,17 +8,14 @@
 </head>
 
 <body>
-  <h1>Hello User!</h1>
-  <p>Click the button below to add more distance.</p>
-  <button id="myButton">Click Me</button>
-  <p>Set your walking speed:</p>
-  <input type="range" id="speedSlider" min="1" max="10" value="5">
-  <p>Current speed: <span id="speedValue">5</span></p>
-  <script>
-    document.getElementById("myButton").addEventListener("click", function() {
-      alert("Button clicked!");
-    });
 
+  <div class="container">
+    <h1>Hello User!</h1>
+    <p>Set your walking speed:</p>
+    <input type="range" id="speedSlider" min="1" max="10" value="5">
+    <p>Current speed: <span id="speedValue">5</span></p>
+  </div>
+  <script>
     const speedSlider = document.getElementById("speedSlider");
     const speedValue = document.getElementById("speedValue");
 
