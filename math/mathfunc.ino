@@ -5,18 +5,20 @@
 
 const int BUZZER_PIN = D8;
 //function given for linear, exponential, and logarithmic
-
-int linearFunction(int d) {
-  d = d-1;
-  if (d < 0) {
-    d = 0;
-  }
-  return d;
-}
-
 float received_minimum = 1000000.0;
 float d = 0.0;
 bool lastReceived = false;
+float beat = 0.0;
+
+
+int linearFunction(int d) {
+  beat = 2*(100-d)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
 
 void OnDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int len) {
   if (len == sizeof(float)) {
@@ -26,7 +28,7 @@ void OnDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int 
     lastReceived = millis();
 
   }
-  d = received_minimum/1000.0;
+  beat = received_minimum/1000.0;
 
 }
 
@@ -51,7 +53,7 @@ void setup() {
 
 void playTone(){
 
-    int frequency = linearFunction(d)/1000.0; // Adjust the frequency based on the distance (d)
+    int frequency = linearFunction(beat)/1000.0; // Adjust the frequency based on the distance (d)
     digitalWrite(BUZZER_PIN, HIGH);
     delay(frequency);
     digitalWrite(BUZZER_PIN, LOW);
