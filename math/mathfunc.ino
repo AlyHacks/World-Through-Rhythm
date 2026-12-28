@@ -59,7 +59,7 @@ void loop() {
   Serial.println(received_minimum);
   digitalWrite(BUZZER_PIN, HIGH);
 
-    
+  playTone();
   
 
 
