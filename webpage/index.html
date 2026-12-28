@@ -15,50 +15,18 @@
     <input type="range" id="speedSlider" min="1" max="10" value="5">
     <p>Current speed: <span id="speedValue">5</span></p>
   </div>
-  <script>
-    const speedSlider = document.getElementById("speedSlider");
-    const speedValue = document.getElementById("speedValue");
 
-    speedSlider.addEventListener("input", function() {
-      speedValue.textContent = this.value;
-    });
-  </script>
   <div class="distance">
     <p>Distance to obstacle: <span id="distanceValue">0</span> m</p>
     <input type="range" id="distanceSlider" min="0" max="100" value="0">
     <p>Current distance: <span id="distanceDisplay">0</span> m</p>
   </div>
-  <script>
-    const distanceSlider = document.getElementById("distanceSlider");
-    const distanceValue = document.getElementById("distanceValue");
-    const distanceDisplay = document.getElementById("distanceDisplay");
-
-    distanceSlider.addEventListener("input", function() {
-      distanceValue.textContent = this.value;
-      distanceDisplay.textContent = this.value;
-    });
-  </script>
 
   <div class="container">
     <button id="startButton">Start</button>
     <button id="stopButton">Stop</button>
     <span id="timeElasped">Status: Stopped</span>
   </div>
-  <script>
-    const startButton = document.getElementById("startButton");
-    const stopButton = document.getElementById("stopButton");
-    const timeElapsedDisplay = document.getElementById("timeElasped");
-
-    startButton.addEventListener("click", function() {
-      console.log("Start button clicked");
-      // Add your start functionality here
-    });
-
-    stopButton.addEventListener("click", function() {
-      console.log("Stop button clicked");
-      // Add your stop functionality here
-    });
-  </script>
 
   <script src="script.js"></script>
 </body>
