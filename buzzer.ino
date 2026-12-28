@@ -4,11 +4,12 @@
 
 const int BUZZER_PIN = D8;
 
-volatile int received_minimum = 100; 
+volatile int received_minimum = 1000000; 
 
 int ontime = 200;
 
-volatile unsigned long lastReceived = 0; 
+volatile unsigned long lastReceived = 0;
+const unsigned long TIMEOUT = 300; //milliseconds
 
 unsigned long lastStateChange = 0;
 
@@ -53,7 +54,7 @@ void loop() {
   int currentMinimum = received_minimum;
   unsigned long currentLastReceived = lastReceived;
 
-  bool dataIsFresh = (currentLastReceived != 0) && (currentMillis - currentLastReceived) < 100;
+  bool dataIsFresh = (currentLastReceived != 0) && (currentMillis - currentLastReceived) < TIMEOUT;
 
   bool obstacleDetected = (dataIsFresh) && (currentMinimum <= maxBuzzingDistance) && (currentMinimum > 0);
 
