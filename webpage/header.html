@@ -6,10 +6,26 @@
   <title>My First Website</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>Hello, World!</h1>
-  <p>This is my first coded website.</p>
+  <h1>Hello User!</h1>
+  <p>Click the button below to add more distance.</p>
   <button id="myButton">Click Me</button>
+  <p>Set your walking speed:</p>
+  <input type="range" id="speedSlider" min="1" max="10" value="5">
+  <p>Current speed: <span id="speedValue">5</span></p>
+  <script>
+    document.getElementById("myButton").addEventListener("click", function() {
+      alert("Button clicked!");
+    });
+
+    const speedSlider = document.getElementById("speedSlider");
+    const speedValue = document.getElementById("speedValue");
+
+    speedSlider.addEventListener("input", function() {
+      speedValue.textContent = this.value;
+    });
+  </script>
 
   <script src="script.js"></script>
 </body>
