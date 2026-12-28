@@ -6,10 +6,10 @@ body {
   padding: 50px;
 }
 
-.container {
+.title {
   max-width: 400px;
-  margin: 20px auto;
-  padding: 20px;
+  margin: 150px auto;
+  padding: 100px;
   background-color: #ffffff;
   border-radius: 8px;
 }
