@@ -8,11 +8,15 @@ const int BUZZER_PIN = D8;
 
 int linearFunction(int d) {
   d = d-1;
-  if d < 0 {
+  if (d < 0) {
     d = 0;
   }
   return d;
 }
+
+int received_minimum = 1000000;
+int d = 0;
+bool lastReceived = false;
 
 void OnDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int len) {
   if (len == sizeof(int)) {
@@ -45,7 +49,7 @@ void setup() {
   esp_now_register_recv_cb(OnDataRecv);
 }
 
-void playTone{
+void playTone(){
 
     int frequency = linearFunction(d);
     digitalWrite(BUZZER_PIN, HIGH);
