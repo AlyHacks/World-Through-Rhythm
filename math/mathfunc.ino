@@ -20,6 +20,23 @@ int linearFunction(int d) {
 }
 
 
+int exponentialFunction(int d) {
+  beat = 2*pow(2, (100-d)/10.0)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+int logarithmicFunction(int d) {
+  beat = 2*log(100-d)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+
 void OnDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int len) {
   if (len == sizeof(float)) {
     float newMinimum;
