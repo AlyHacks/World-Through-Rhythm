@@ -14,19 +14,19 @@ int linearFunction(int d) {
   return d;
 }
 
-int received_minimum = 1000000;
-int d = 0;
+float received_minimum = 1000000.0;
+float d = 0.0;
 bool lastReceived = false;
 
 void OnDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int len) {
-  if (len == sizeof(int)) {
-    int newMinimum;
+  if (len == sizeof(float)) {
+    float newMinimum;
     memcpy(&newMinimum, incomingData, sizeof(newMinimum));
     received_minimum = newMinimum;
     lastReceived = millis();
 
   }
-  d = received_minimum/1000;
+  d = received_minimum/1000.0;
 
 }
 
@@ -51,7 +51,7 @@ void setup() {
 
 void playTone(){
 
-    int frequency = linearFunction(d);
+    int frequency = linearFunction(d)/1000.0; // Adjust the frequency based on the distance (d)
     digitalWrite(BUZZER_PIN, HIGH);
     delay(frequency);
     digitalWrite(BUZZER_PIN, LOW);
