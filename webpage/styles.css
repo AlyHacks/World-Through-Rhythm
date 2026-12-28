@@ -13,3 +13,20 @@ body {
   background-color: #ffffff;
   border-radius: 8px;
 }
+
+.distance {
+  margin-top: 20px;
+  font-size: 1.2em;
+}
+
+.distance span {
+  font-weight: bold;
+  color: #007BFF;
+}   
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
