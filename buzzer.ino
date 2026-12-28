@@ -85,10 +85,7 @@ void loop() {
       lastStateChange = currentMillis;
 
     }
-
-  
   }
-
     //buzzer is currently OFF
 
   else {

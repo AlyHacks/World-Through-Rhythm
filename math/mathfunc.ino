@@ -1,9 +1,66 @@
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.animation as animation
-import time
 
-def function(x):
-    y = input("Enter a mathematical function of x (e.g., x**2, np.sin(x), np.exp(x)): ")
-    return eval(y)
+#include <esp_now.h>
+#include <WiFi.h>
+#include "esp_wifi.h"
 
+const int BUZZER_PIN = D8;
+//function given for linear, exponential, and logarithmic
+
+int linearFunction(int d) {
+  d = d-1;
+  if d < 0 {
+    d = 0;
+  }
+  return d;
+}
+
+void OnDataRecv(const esp_now_recv_info *info, const uint8_t *incomingData, int len) {
+  if (len == sizeof(int)) {
+    int newMinimum;
+    memcpy(&newMinimum, incomingData, sizeof(newMinimum));
+    received_minimum = newMinimum;
+    lastReceived = millis();
+
+  }
+  d = received_minimum/1000;
+
+}
+
+void setup() {
+
+  Serial.begin(115200);
+
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+
+  WiFi.mode(WIFI_STA);
+  esp_wifi_set_ps(WIFI_PS_NONE);
+  esp_wifi_set_channel(1, WIFI_SECOND_CHAN_NONE);
+
+  if (esp_now_init() != ESP_OK) {
+    Serial.println("ESP-NOW initialization failed.");
+    return;
+  }
+
+  esp_now_register_recv_cb(OnDataRecv);
+}
+
+void playTone{
+
+    int frequency = linearFunction(d);
+    digitalWrite(BUZZER_PIN, HIGH);
+    delay(frequency);
+    digitalWrite(BUZZER_PIN, LOW);
+
+}
+
+void loop() {
+
+  Serial.println(received_minimum);
+  digitalWrite(BUZZER_PIN, HIGH);
+
+    
+  
+
+
+}
