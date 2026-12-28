@@ -11,7 +11,7 @@
 
   <div class="title">
     <h1>Hello User!</h1>
-    <p>Set your walking speed:</p>
+    <p>Set your walking speed (meters/second):</p>
     <input type="range" id="speedSlider" min="1" max="10" value="5">
     <p>Current speed: <span id="speedValue">5</span></p>
   </div>
@@ -24,9 +24,9 @@
     });
   </script>
   <div class="distance">
-    <p>Distance to obstacle: <span id="distanceValue">0</span> cm</p>
+    <p>Distance to obstacle: <span id="distanceValue">0</span> m</p>
     <input type="range" id="distanceSlider" min="0" max="100" value="0">
-    <p>Current distance: <span id="distanceDisplay">0</span> cm</p>
+    <p>Current distance: <span id="distanceDisplay">0</span> m</p>
   </div>
   <script>
     const distanceSlider = document.getElementById("distanceSlider");
@@ -42,10 +42,12 @@
   <div class="container">
     <button id="startButton">Start</button>
     <button id="stopButton">Stop</button>
+    <span id="timeElasped">Status: Stopped</span>
   </div>
   <script>
     const startButton = document.getElementById("startButton");
     const stopButton = document.getElementById("stopButton");
+    const timeElapsedDisplay = document.getElementById("timeElasped");
 
     startButton.addEventListener("click", function() {
       console.log("Start button clicked");
@@ -57,9 +59,6 @@
       // Add your stop functionality here
     });
   </script>
-
-
-
 
   <script src="script.js"></script>
 </body>
