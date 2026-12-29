@@ -17,7 +17,6 @@ const startButton = document.getElementById("startButton");
 const stopButton = document.getElementById("stopButton");
 const timeElapsedDisplay = document.getElementById("timeElasped");
 const walker = document.getElementById("walker");
-
 const bpmSlider = document.getElementById("bpmSlider");
 const bpmValue = document.getElementById("bpmValue");
 const playSoundButton = document.getElementById("playSoundButton");
@@ -98,11 +97,14 @@ function playClickSound() {
 
 function startBeat() {
   clearInterval(beatTimer);
-  const bpm = parseInt(bpmSlider.value);
-  const intervalMs = 60000 / bpm; // Convert Beats Per Minute to milliseconds
-
-  playClickSound(); // Play immediately on click
-  beatTimer = setInterval(playClickSound, intervalMs);
+  const bpm = linearFunction(currentDistance); // Calculate BPM based on current distance
+  if (bpm != 0) {
+    const intervalMs = 60000 / bpm; // Convert Beats Per Minute to milliseconds
+    playClickSound(); // Play immediately on click
+    beatTimer = setTimeout(startBeat, intervalMs);
+} else {
+    return; // If bpm is 0, do not start the beat
+}
 }
 
 //the following are going to be functions for math equations
@@ -115,7 +117,23 @@ function linearFunction(d){
 
 }
 
-linearFunction(currentDistance);
+function logarithmicFunction(d) {
+  let beat = Math.log10(100 - d + 1) * 10; // Adjusted to avoid log(0)
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+function exponentialFunction(d) {
+  let beat = Math.pow(2, (100 - d) / 20); // Adjusted for a reasonable range
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+// Play/Stop Beat Button
 
 playSoundButton.addEventListener("click", function () {
   if (!isPlayingBeat) {
