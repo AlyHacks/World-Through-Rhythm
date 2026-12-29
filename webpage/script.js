@@ -105,6 +105,18 @@ function startBeat() {
   beatTimer = setInterval(playClickSound, intervalMs);
 }
 
+//the following are going to be functions for math equations
+function linearFunction(d){
+  let beat = 2*(100-d)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+
+}
+
+linearFunction(currentDistance);
+
 playSoundButton.addEventListener("click", function () {
   if (!isPlayingBeat) {
     isPlayingBeat = true;
