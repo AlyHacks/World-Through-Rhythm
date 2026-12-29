@@ -97,7 +97,15 @@ function playClickSound() {
 }
 
 //drop down menu
-
+function functionSelect(){
+  if (functionTypeSelect.value === "linear") {
+    return linearFunction(currentDistance);
+  } else if (functionTypeSelect.value === "logarithmic") {
+    return logarithmicFunction(currentDistance);
+  } else if (functionTypeSelect.value === "exponential") {
+    return exponentialFunction(currentDistance);
+  }
+}
 
 function startBeat() {
   clearInterval(beatTimer);
