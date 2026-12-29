@@ -109,11 +109,13 @@ function functionSelect(){
 
 function startBeat() {
   clearInterval(beatTimer);
-  const bpm = functionSelect(); // Calculate BPM based on current distance
+  let bpm = functionSelect(); // Calculate BPM based on current distance
   if (bpm != 0) {
     const intervalMs = 60000 / bpm; // Convert Beats Per Minute to milliseconds
     playClickSound(); // Play immediately on click
     beatTimer = setTimeout(startBeat, intervalMs);
+} if (bpm < 30){
+    bpm = 30; // Set a minimum BPM to avoid too slow beats
 } else {
     return; // If bpm is 0, do not start the beat
 }
