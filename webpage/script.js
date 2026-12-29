@@ -132,7 +132,7 @@ function linearFunction(d){
 }
 
 function logarithmicFunction(d) {
-  let beat = Math.log10(100 - d + 1) * 30; // Adjusted to avoid log(0)
+  let beat = Math.log10(-d + 100) * 30; // Adjusted to avoid log(0)
   if (beat < 0) {
     beat = 0;
   }
