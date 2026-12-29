@@ -109,7 +109,7 @@ function functionSelect(){
 
 function startBeat() {
   clearInterval(beatTimer);
-  const bpm = linearFunction(currentDistance); // Calculate BPM based on current distance
+  const bpm = functionSelect(); // Calculate BPM based on current distance
   if (bpm != 0) {
     const intervalMs = 60000 / bpm; // Convert Beats Per Minute to milliseconds
     playClickSound(); // Play immediately on click
@@ -130,7 +130,7 @@ function linearFunction(d){
 }
 
 function logarithmicFunction(d) {
-  let beat = Math.log10(100 - d + 1) * 10; // Adjusted to avoid log(0)
+  let beat = Math.log10(100 - d + 1) * 30; // Adjusted to avoid log(0)
   if (beat < 0) {
     beat = 0;
   }
@@ -138,7 +138,7 @@ function logarithmicFunction(d) {
 }
 
 function exponentialFunction(d) {
-  let beat = Math.pow(2, (100 - d) / 20); // Adjusted for a reasonable range
+  let beat = Math.pow(3, (100 - d) / 20); // Adjusted for a reasonable range
   if (beat < 0) {
     beat = 0;
   }
