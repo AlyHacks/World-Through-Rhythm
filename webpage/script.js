@@ -20,6 +20,7 @@ const walker = document.getElementById("walker");
 const bpmSlider = document.getElementById("bpmSlider");
 const bpmValue = document.getElementById("bpmValue");
 const playSoundButton = document.getElementById("playSoundButton");
+const functionTypeSelect = document.getElementById("functionType");
 
 // Distance Slider
 distanceSlider.addEventListener("input", function () {
@@ -94,6 +95,9 @@ function playClickSound() {
   oscillator.start();
   oscillator.stop(audioCtx.currentTime + 0.08);
 }
+
+//drop down menu
+
 
 function startBeat() {
   clearInterval(beatTimer);
