@@ -123,7 +123,7 @@ function startBeat() {
 
 //the following are going to be functions for math equations
 function linearFunction(d){
-  let beat = 2*(100-d)-1;
+  let beat = 3*(100-d)-1;
   if (beat < 0) {
     beat = 0;
   }
