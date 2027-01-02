@@ -48,7 +48,6 @@ void setup() {
 }
 
 int linearFunction(int d) {
-  d = recieved_minimum;
   int beat = 2*(100-d)-1;
   if (beat < 0) {
     beat = 0;
@@ -57,7 +56,6 @@ int linearFunction(int d) {
 }
 
 int exponentialFunction(int d) {
-  d = recieved_minimum;
   int beat = 2*pow(2, (100-d)/10.0)-1;
   if (beat < 0) {
     beat = 0;
@@ -66,7 +64,6 @@ int exponentialFunction(int d) {
 }
 
 int logarithmicFunction(int d) {
-  d = recieved_minimum;
   int beat = 2*log(100-d)-1;
   if (beat < 0) {
     beat = 0;
@@ -95,7 +92,7 @@ void loop() {
     if (buzzerOn) {
       interval = ontime;
     } else {
-      interval = currentMinimum;
+      interval = exponentialFunction(currentMinimum);
     }
 
     if (!previousObstacleDetected) { //buzzer is currently OFF
