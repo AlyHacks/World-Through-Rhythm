@@ -56,7 +56,7 @@ int linearFunction(int d) {
 }
 
 int exponentialFunction(int d) {
-  int beat = 2*pow(2, (100-d)/10.0)-1;
+  int beat = 1000*sqrt(d/1000);
   if (beat < 0) {
     beat = 0;
   }
