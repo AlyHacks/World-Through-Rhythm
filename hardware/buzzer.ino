@@ -48,7 +48,7 @@ void setup() {
 }
 
 int linearFunction(int d) {
-  int beat = 2*(100-d)-1;
+  int beat = distance;
   if (beat < 0) {
     beat = 0;
   }
@@ -64,7 +64,7 @@ int exponentialFunction(int d) {
 }
 
 int logarithmicFunction(int d) {
-  int beat = 2*log(100-d)-1;
+  int beat = log10(d)/4*1000;
   if (beat < 0) {
     beat = 0;
   }
