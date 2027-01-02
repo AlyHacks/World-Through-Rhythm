@@ -48,7 +48,7 @@ void setup() {
 }
 
 int linearFunction(int d) {
-  int beat = d / 2;
+  int beat = d;
   if (beat < 0) {
     beat = 0;
   }
