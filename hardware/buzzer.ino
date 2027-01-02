@@ -92,7 +92,7 @@ void loop() {
     if (buzzerOn) {
       interval = ontime;
     } else {
-      interval = exponentialFunction(currentMinimum);
+      interval = squarerootFunction(currentMinimum);
     }
 
     if (!previousObstacleDetected) { //buzzer is currently OFF
