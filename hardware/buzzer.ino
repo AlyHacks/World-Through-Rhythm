@@ -47,6 +47,34 @@ void setup() {
   esp_now_register_recv_cb(OnDataRecv);
 }
 
+int linearFunction(int d) {
+  d = recieved_minimum;
+  int beat = 2*(100-d)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+int exponentialFunction(int d) {
+  d = recieved_minimum;
+  int beat = 2*pow(2, (100-d)/10.0)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+int logarithmicFunction(int d) {
+  d = recieved_minimum;
+  int beat = 2*log(100-d)-1;
+  if (beat < 0) {
+    beat = 0;
+  }
+  return beat;
+}
+
+
 void loop() {
 
   unsigned long currentMillis = millis();
